@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All sample copy and photo lists live in `src/lib/content.ts`; pages import from it. Why: real content will replace it in one place.
+- Shared site pieces (header, footer, Polaroid, cake, video frame, hidden seals) live in `src/components/site/`. Why: the four pages reuse them.
+- Colours, fonts and paper/photo effects are tokens and classes in `src/styles.css`; one dark theme only. Why: the palette is fixed by the owner.
