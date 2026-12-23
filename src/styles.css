@@ -306,7 +306,32 @@
   animation: seal-pop 0.6s ease-out both;
 }
 
+@keyframes gold-dust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+    transform: translate(var(--x), var(--y)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 90px)) scale(0.6);
+  }
+}
+.gold-dust {
+  opacity: 0;
+  animation: gold-dust 2.2s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .gold-dust {
+    display: none;
+  }
   .reveal,
   .flame,
   .smoke,
