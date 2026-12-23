@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as MemoriesRouteImport } from './routes/memories'
 import { Route as MessagesRouteImport } from './routes/messages'
@@ -17,6 +18,11 @@ import { Route as MessagesRouteImport } from './routes/messages'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuestbookRoute = GuestbookRouteImport.update({
@@ -37,12 +43,14 @@ const MessagesRoute = MessagesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/guestbook': typeof GuestbookRoute
   '/memories': typeof MemoriesRoute
   '/messages': typeof MessagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/guestbook': typeof GuestbookRoute
   '/memories': typeof MemoriesRoute
   '/messages': typeof MessagesRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/guestbook': typeof GuestbookRoute
   '/memories': typeof MemoriesRoute
   '/messages': typeof MessagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/guestbook' | '/memories' | '/messages'
+  fullPaths: '/' | '/admin' | '/guestbook' | '/memories' | '/messages'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/guestbook' | '/memories' | '/messages'
-  id: '__root__' | '/' | '/guestbook' | '/memories' | '/messages'
+  to: '/' | '/admin' | '/guestbook' | '/memories' | '/messages'
+  id: '__root__' | '/' | '/admin' | '/guestbook' | '/memories' | '/messages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   GuestbookRoute: typeof GuestbookRoute
   MemoriesRoute: typeof MemoriesRoute
   MessagesRoute: typeof MessagesRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guestbook': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   GuestbookRoute: GuestbookRoute,
   MemoriesRoute: MemoriesRoute,
   MessagesRoute: MessagesRoute,
