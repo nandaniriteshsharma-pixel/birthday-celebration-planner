@@ -2,8 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import { collections } from "@/admin/collections";
 import { problemWith, tidy } from "@/admin/fields";
+import { findScreen, screenGroups } from "@/admin/screens";
+import { sectionFields } from "@/admin/section-fields";
 import { lengthLabel } from "@/admin/uploads";
-import { closestShape, embedUrl, mediaUrl, parseVideoLink, type Media } from "@/lib/site";
+import {
+  closestShape,
+  embedUrl,
+  mediaUrl,
+  parseVideoLink,
+  sealLetter,
+  type Media,
+} from "@/lib/site";
 
 const media = (patch: Partial<Media>): Media => ({
   kind: "image",
@@ -79,5 +88,28 @@ describe("editor forms", () => {
     expect(
       tidy([{ name: "options", label: "", type: "lines" }], { options: ["Ma", " ", "Ma ", "Dev"] }),
     ).toEqual({ options: ["Ma", "Dev"] });
+  });
+});
+
+describe("dashboard screens", () => {
+  it("have unique addresses and fall back to the overview", () => {
+    const tabs = screenGroups.flatMap((g) => g.screens.map((s) => s.tab));
+    expect(new Set(tabs).size).toBe(tabs.length);
+    expect(findScreen("names").label).toBe("Names");
+    expect(findScreen("nope").tab).toBe("overview");
+  });
+
+  it("never show the same field twice in one form", () => {
+    for (const [type, fields] of Object.entries(sectionFields)) {
+      const names = fields.map((f) => f.name);
+      expect(new Set(names).size, type).toBe(names.length);
+    }
+  });
+});
+
+describe("wax seals", () => {
+  it("use the birthday person's initial unless a letter is set", () => {
+    expect(sealLetter({}, { person_name: "riya" })).toBe("R");
+    expect(sealLetter({ seal_letter: "Z" }, { person_name: "Riya" })).toBe("Z");
   });
 });

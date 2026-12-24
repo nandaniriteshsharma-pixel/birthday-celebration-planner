@@ -98,6 +98,11 @@ export function text(content: Content | undefined, key: string, fallback = ""): 
   return typeof value === "string" ? value : fallback;
 }
 
+/** The letter pressed into the wax seals. */
+export function sealLetter(challenge: Content | undefined, settings: Content): string {
+  return text(challenge, "seal_letter") || text(settings, "person_name").slice(0, 1).toUpperCase();
+}
+
 export function items(content: Content | undefined, key: string): Content[] {
   const value = content?.[key];
   return Array.isArray(value) ? (value as Content[]) : [];

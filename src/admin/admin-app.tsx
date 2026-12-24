@@ -6,59 +6,20 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { Toaster } from "@/components/ui/sonner";
 import { siteDb } from "@/lib/site-db";
 import { cn } from "@/lib/utils";
-import { CollectionPage } from "./collection-page";
-import { collections } from "./collections";
 import { useRows, type Submission } from "./data";
-import { Inbox } from "./inbox";
-import { Library } from "./library";
-import { Overview } from "./overview";
-import { PagesEditor } from "./pages-editor";
-import { Settings } from "./settings";
+import { findScreen, screenGroups } from "./screens";
 import { AcceptInvite, Card, SignIn } from "./sign-in";
-import { Surprises } from "./surprises";
-import type { Tab } from "./tabs";
 import { useAdminAuth } from "./use-admin-auth";
 
-const nav: { heading: string; links: { tab: Tab; label: string }[] }[] = [
-  {
-    heading: "Today",
-    links: [
-      { tab: "overview", label: "Overview" },
-      { tab: "inbox", label: "Inbox" },
-    ],
-  },
-  {
-    heading: "Add and edit",
-    links: [
-      { tab: "memories", label: "Memories" },
-      { tab: "guestbook_entries", label: "Guestbook notes" },
-      { tab: "guestbook_photos", label: "Guestbook photos" },
-      { tab: "letters", label: "Letters" },
-      { tab: "wishes", label: "Wishes" },
-      { tab: "audio_messages", label: "Voice notes" },
-      { tab: "videos", label: "Films" },
-    ],
-  },
-  {
-    heading: "The website",
-    links: [
-      { tab: "pages", label: "Page text" },
-      { tab: "surprises", label: "Surprises" },
-      { tab: "library", label: "Library" },
-      { tab: "settings", label: "Settings" },
-    ],
-  },
-];
-
-function Nav({ tab, onPick }: { tab: Tab; onPick?: () => void }) {
+function Nav({ tab, onPick }: { tab: string; onPick?: () => void }) {
   const inbox = useRows<Submission>("submissions", "created_at");
   const waiting = inbox.data?.filter((s) => s.status === "pending").length ?? 0;
   return (
     <nav aria-label="Dashboard" className="space-y-7">
-      {nav.map((group) => (
+      {screenGroups.map((group) => (
         <div key={group.heading}>
           <p className="mb-1.5 px-3 text-sm italic text-muted-foreground">{group.heading}</p>
-          {group.links.map((l) => (
+          {group.screens.map((l) => (
             <Link
               key={l.tab}
               to="/admin"
@@ -86,30 +47,13 @@ function Nav({ tab, onPick }: { tab: Tab; onPick?: () => void }) {
   );
 }
 
-function Screen({ tab, me }: { tab: Tab; me: string }) {
-  switch (tab) {
-    case "overview":
-      return <Overview />;
-    case "inbox":
-      return <Inbox />;
-    case "pages":
-      return <PagesEditor />;
-    case "surprises":
-      return <Surprises />;
-    case "library":
-      return <Library />;
-    case "settings":
-      return <Settings me={me} />;
-    default:
-      return <CollectionPage key={tab} collection={collections[tab]} />;
-  }
-}
-
 function readInvite(): string | null {
   return /^#invite=([0-9a-f]{48})$/.exec(window.location.hash)?.[1] ?? null;
 }
 
-export function AdminApp({ tab }: { tab: Tab }) {
+export function AdminApp({ tab: requested }: { tab: string | undefined }) {
+  const screen = findScreen(requested);
+  const { tab } = screen;
   const { state, refresh, signOut } = useAdminAuth();
   const [menu, setMenu] = useState(false);
   const [code, setCode] = useState<string | null>(readInvite);
@@ -186,13 +130,14 @@ export function AdminApp({ tab }: { tab: Tab }) {
         </SheetContent>
       </Sheet>
       <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-        <Screen tab={tab} me={state.user.id} />
+        {screen.render(state.user)}
       </main>
       <Toaster
         position="bottom-center"
         theme="dark"
         style={{ fontFamily: "var(--font-body)" }}
         toastOptions={{
+          actionButtonStyle: { background: "var(--primary)", color: "var(--primary-foreground)" },
           style: {
             fontSize: "1rem",
             background: "var(--accent)",

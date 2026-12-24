@@ -71,7 +71,7 @@ export const collections = {
     mediaField: "media_id",
     fields: [
       { name: "media_id", label: "Photograph", type: "media", kind: "image", required: true },
-      { name: "caption", label: "Caption", placeholder: "from Kabir — proof it happened" },
+      { name: "caption", label: "Caption", placeholder: "from college — proof it happened" },
       { name: "aspect", label: "Shape", type: "shape" },
     ],
     defaults: { media_id: null, caption: "", aspect: "aspect-square" },

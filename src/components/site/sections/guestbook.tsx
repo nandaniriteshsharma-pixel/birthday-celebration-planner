@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { text } from "@/lib/site";
+import { sealLetter, text } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { SectionLabel } from "../chrome";
 import { Polaroid } from "../polaroid";
@@ -102,7 +102,8 @@ export function GuestbookPhotos({ section, no }: SectionProps) {
 
 /** Challenge 2: a sealed envelope with a secret inside. Optional. */
 function SealedEnvelope() {
-  const c = useSite().challenges["envelope"];
+  const { settings, challenges } = useSite();
+  const c = challenges["envelope"];
   const [open, setOpen] = useState(false);
   if (!c) return null;
   return (
@@ -123,7 +124,7 @@ function SealedEnvelope() {
           className="mx-auto mt-6 grid size-16 place-items-center rounded-full bg-bronze-deep font-display text-2xl italic text-paper shadow-(--shadow-photo) transition-transform hover:scale-110"
         >
           <span className="sr-only">{open ? "Close the envelope" : "Break the seal"}</span>
-          <span aria-hidden="true">{open ? "×" : text(c, "seal_letter", "H")}</span>
+          <span aria-hidden="true">{open ? "×" : sealLetter(c, settings)}</span>
         </button>
         <div
           className={cn(

@@ -133,7 +133,7 @@ export function SignForm({ section, no }: SectionProps) {
                   onClick={() => setStatus("idle")}
                   className="mt-8 border-b border-bronze-deep pb-0.5 text-[0.68rem] uppercase tracking-[0.3em] text-ink-soft hover:text-paper-foreground"
                 >
-                  Write another
+                  {text(c, "again_label", "Write another")}
                 </button>
               </div>
             ) : (
@@ -152,13 +152,15 @@ export function SignForm({ section, no }: SectionProps) {
                           : "border-transparent text-ink-soft/70 hover:text-ink-soft",
                       )}
                     >
-                      {k === "guestbook" ? "A note" : "A short wish"}
+                      {k === "guestbook"
+                        ? text(c, "note_tab", "A note")
+                        : text(c, "wish_tab", "A short wish")}
                     </button>
                   ))}
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <label className="block">
-                    <span className={label}>Your name</span>
+                    <span className={label}>{text(c, "name_label", "Your name")}</span>
                     <input
                       className={field}
                       value={name}
@@ -169,12 +171,14 @@ export function SignForm({ section, no }: SectionProps) {
                   </label>
                   {kind === "guestbook" ? (
                     <label className="block">
-                      <span className={label}>How you know him</span>
+                      <span className={label}>
+                        {text(c, "relation_label", "How you know them")}
+                      </span>
                       <input
                         className={field}
                         value={relation}
                         maxLength={80}
-                        placeholder="college, football…"
+                        placeholder={text(c, "relation_hint")}
                         onChange={(e) => setRelation(e.target.value)}
                       />
                     </label>
@@ -182,7 +186,11 @@ export function SignForm({ section, no }: SectionProps) {
                 </div>
                 <label className="block">
                   <span className="flex justify-between gap-4">
-                    <span className={label}>{kind === "wish" ? "Your wish" : "Your note"}</span>
+                    <span className={label}>
+                      {kind === "wish"
+                        ? text(c, "wish_label", "Your wish")
+                        : text(c, "note_label", "Your note")}
+                    </span>
                     <span
                       className={cn(
                         "text-xs tabular-nums text-ink-soft",
@@ -219,7 +227,7 @@ export function SignForm({ section, no }: SectionProps) {
                   ) : (
                     <label className="flex w-fit cursor-pointer items-center gap-2.5 text-base text-ink-soft underline-offset-4 focus-within:underline hover:underline">
                       <ImagePlus className="size-5" strokeWidth={1.5} aria-hidden="true" />
-                      Add a photograph
+                      {text(c, "photo_label", "Add a photograph")}
                       <input
                         type="file"
                         accept="image/jpeg,image/png,image/webp"

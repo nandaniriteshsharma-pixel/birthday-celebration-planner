@@ -31,7 +31,8 @@ use the editor.
 
 ## Project rules
 - The website's content lives in its own Supabase project (`src/lib/site-config.ts`), not in Lovable Cloud. Pages load it once in the root route through `get_site_content()` and draw it with `src/components/site/sections/`. Never hardcode copy in a page. Why: editors change everything at `/admin`.
-- The dashboard is in `src/admin/`. A new list of items is one entry in `collections.ts`; new text fields go in `pages-editor.tsx` or `surprises.tsx`.
+- The dashboard is in `src/admin/`. Each thing has one place: screens and the menu in `screens.tsx`, lists of items in `collections.ts`, page text fields in `section-fields.ts`, surprises in `surprise-fields.ts`.
+- Never write a person's name in code. Names live in the content and are changed on the Names screen (`names.tsx`, `db/003_names.sql`). A new text column needs one line in `name_places()` so renaming covers it.
 - SQL and the edge function for that Supabase project are in `db/`. `supabase/` and `drizzle/` belong to Lovable.
 - Shared site pieces (header, footer, Polaroid, cake, video frame, hidden seals) live in `src/components/site/`. Why: the four pages reuse them.
 - Colours, fonts and paper/photo effects are tokens and classes in `src/styles.css`; one dark theme only. Why: the palette is fixed by the owner.

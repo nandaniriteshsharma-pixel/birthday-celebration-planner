@@ -232,7 +232,7 @@ export function Quiz(_: SectionProps) {
   const [pick, setPick] = useState<string | null>(null);
   const [result, setResult] = useState<{ correct: boolean; reply: string } | null>(null);
   if (!c) return null;
-  const options = Array.isArray(c["options"]) ? (c["options"] as string[]) : [];
+  const options = Array.isArray(c["options"]) ? [...new Set(c["options"] as string[])] : [];
 
   const guess = async (answer: string) => {
     setPick(answer);

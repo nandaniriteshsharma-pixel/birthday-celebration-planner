@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { text } from "@/lib/site";
+import { sealLetter } from "@/lib/site";
 import { useSite } from "./site-context";
 
 type SealState = { found: string[]; find: (id: string) => void };
@@ -22,7 +22,8 @@ export function useSeals() {
 /** A tiny wax seal tucked into a corner of each page. Purely optional to find. */
 export function HiddenSeal({ id, className }: { id: string; className?: string }) {
   const { found, find } = useSeals();
-  const seals = useSite().challenges["seals"];
+  const { settings, challenges } = useSite();
+  const seals = challenges["seals"];
   if (!seals) return null;
   const isFound = found.includes(id);
   return (
@@ -39,7 +40,7 @@ export function HiddenSeal({ id, className }: { id: string; className?: string }
         className,
       )}
     >
-      {text(seals, "seal_letter", "H")}
+      {sealLetter(seals, settings)}
     </button>
   );
 }

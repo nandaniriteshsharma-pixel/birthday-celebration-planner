@@ -118,17 +118,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "A Little World for Harsh" },
+      { title: "A Little World" },
       {
         name: "description",
-        content:
-          "A birthday scrapbook of messages, wishes and memories, made for Harsh by the people who love him.",
+        content: "A birthday scrapbook of messages, wishes and memories.",
       },
-      { property: "og:title", content: "A Little World for Harsh" },
+      { property: "og:title", content: "A Little World" },
       {
         property: "og:description",
-        content:
-          "A birthday scrapbook of messages, wishes and memories, made for Harsh by the people who love him.",
+        content: "A birthday scrapbook of messages, wishes and memories.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -161,7 +161,11 @@ export function ContentForm({
           fields={fields}
           onClose={() => setShowHistory(false)}
           onPick={(content) => {
-            setDraft({ ...value, ...content });
+            // Only what this form shows, so nothing kept alongside it goes back in time.
+            const shown = fields.flatMap((f) =>
+              f.name in content ? [[f.name, content[f.name]]] : [],
+            );
+            setDraft({ ...value, ...Object.fromEntries(shown) });
             setShowHistory(false);
           }}
         />

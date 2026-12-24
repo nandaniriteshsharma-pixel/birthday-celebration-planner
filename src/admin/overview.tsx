@@ -3,7 +3,6 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { collections, type Collection } from "./collections";
 import { useMedia, useRows, type Submission } from "./data";
-import type { Tab } from "./tabs";
 import { LoadError, Loading, PageTitle } from "./ui";
 
 const order = [
@@ -46,7 +45,7 @@ export function Overview() {
     (r) => starter.has(String(r["media_id"])),
   ).length;
 
-  const todo: { text: string; tab: Tab }[] = [];
+  const todo: { text: string; tab: string }[] = [];
   if (waiting)
     todo.push({
       text:
